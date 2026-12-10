@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated": "2026-12-03T01:01:12.790Z",
+    "generated": "2026-12-10T05:51:55.031Z",
     "meta_release": "All",
     "source": "Release Collector v3",
     "landscape_version": "1.1.2",
@@ -13,18 +13,18 @@
     ]
   },
   "statistics": {
-    "repositories_count": 55,
-    "api_versions_count": 221,
-    "unique_api_names_count": 80,
-    "unique_apis_count": 79,
+    "repositories_count": 56,
+    "api_versions_count": 222,
+    "unique_api_names_count": 81,
+    "unique_apis_count": 80,
     "api_version_maturity": {
       "stable": 41,
-      "initial": 174,
+      "initial": 175,
       "rc": 6
     },
     "unique_api_maturity": {
       "stable": 13,
-      "initial": 62,
+      "initial": 63,
       "rc": 4
     },
     "categories": {
@@ -282,6 +282,17 @@
       ],
       "total_apis": 7,
       "unique_apis_count": 4
+    },
+    "DeviceAuthenticity": {
+      "releases": [
+        {
+          "tag": "r1.1",
+          "date": "2026-12-09T05:13:59Z",
+          "apis_count": 1
+        }
+      ],
+      "total_apis": 1,
+      "unique_apis_count": 1
     },
     "DeviceDataVolume": {
       "releases": [
@@ -2223,6 +2234,35 @@
           "canonical_name": "dedicated-network-areas",
           "first_release": "Sync26",
           "isNew": true
+        }
+      ]
+    },
+    {
+      "repository": "DeviceAuthenticity",
+      "release_tag": "r1.1",
+      "release_date": "2026-12-09T05:13:59Z",
+      "meta_release": "Independent",
+      "github_url": "https://github.com/camaraproject/DeviceAuthenticity/releases/tag/r1.1",
+      "release_type": "pre-release-alpha",
+      "src_commit_sha": "7b55f0a550099bea7812d36f4846c940f60494cc",
+      "dependencies": {
+        "commonalities_release": "r4.4 (0.9.0)",
+        "identity_consent_management_release": "r4.2 (0.5.0)"
+      },
+      "apis": [
+        {
+          "api_name": "device-authenticity",
+          "api_version": "0.1.0-alpha.1",
+          "api_title": "DeviceAuthenticity",
+          "commonalities": "0.9.0",
+          "maturity": "initial",
+          "portfolio_category": null,
+          "website_url": null,
+          "tooltip": null,
+          "display_name": "DeviceAuthenticity",
+          "published": true,
+          "canonical_name": "device-authenticity",
+          "first_release": "Sandbox"
         }
       ]
     },
@@ -7117,6 +7157,26 @@
       "meta_release": "Sync26",
       "github_url": "https://github.com/camaraproject/DedicatedNetworks/releases/tag/r2.4",
       "release_type": "public-release"
+    },
+    {
+      "api_name": "device-authenticity",
+      "api_version": "0.1.0-alpha.1",
+      "api_title": "DeviceAuthenticity",
+      "commonalities": "0.9.0",
+      "maturity": "initial",
+      "portfolio_category": null,
+      "website_url": null,
+      "tooltip": null,
+      "display_name": "DeviceAuthenticity",
+      "published": true,
+      "canonical_name": "device-authenticity",
+      "first_release": "Sandbox",
+      "repository": "DeviceAuthenticity",
+      "release_tag": "r1.1",
+      "release_date": "2026-12-09T05:13:59Z",
+      "meta_release": "Independent",
+      "github_url": "https://github.com/camaraproject/DeviceAuthenticity/releases/tag/r1.1",
+      "release_type": "pre-release-alpha"
     },
     {
       "api_name": "device-data-volume",
