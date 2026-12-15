@@ -321,7 +321,6 @@ repositories:
 
   VoiceNotification:
     ruleset_class: api-repository
-    single_codeowner: true
 
   VoiceVerificationCode:
     ruleset_class: api-repository
