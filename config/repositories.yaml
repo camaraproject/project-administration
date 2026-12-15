@@ -325,7 +325,6 @@ repositories:
 
   VoiceVerificationCode:
     ruleset_class: api-repository
-    single_codeowner: true
 
   WebRTC:
     ruleset_class: api-repository
