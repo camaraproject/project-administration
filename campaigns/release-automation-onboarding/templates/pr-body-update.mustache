@@ -8,7 +8,7 @@ The release automation workflow enables slash commands on **Release Issues** to 
 - `/create-snapshot` — create a snapshot branch (updates versions, changelog entries, and release metadata automatically)
 - `/discard-snapshot <reason>` — discard a snapshot and return to planned state
 - `/delete-draft` — delete a draft release
-- `/publish-release --confirm rX.Y` — publish the release
+- `/publish-release --confirm rX.Y` — publish a draft release (on `v1-rc2`, alpha and rc releases are published by the merge of the Release PR instead)
 
 ### Refs applied
 

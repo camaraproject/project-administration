@@ -1,0 +1,41 @@
+## Switch {{name}} to `v1-rc2`
+
+This PR offers **{{name}}** to use `v1-rc2`, the next release candidate of CAMARA Validation and Release Automation, as a pilot repository. The codeowners decide: merge this PR to switch, or close it to stay on `@{{current_ref}}`.
+
+### What is different
+
+- **Alpha and rc releases** are published when the Release PR is merged. There is no draft release and no `/publish-release` for them.
+- **Public releases** keep the draft release and `/publish-release`.
+- **Maintenance releases** are supported, from `main` or from a `maintenance/rX` branch. They need `v1-rc2`.
+- **The README on a release tag** describes that release only: tag, type and API versions. **The README on `main`** is built from the published releases after each publication.
+- **`/sync-issue`** on the Release Issue replies with a result and repeats failed steps after a publication.
+
+The [v1-rc2 preview](https://github.com/camaraproject/tooling/blob/main/documentation/v1-rc2-preview.md) describes all differences.
+
+### Before you merge
+
+- Please merge only when no release is in progress. If a snapshot or a draft release is active, finish that release first, or return it to PLANNED with `/discard-snapshot <reason>` or `/delete-draft <reason>`.
+- Please don't add a change of `release-plan.yaml` to this PR. It needs its own PR.
+
+After the merge there is nothing else to do: the release automation runs once and updates the Release Issue.
+
+### Changes
+
+| Caller | Pinned to |
+|--------|-----------|
+| `.github/workflows/release-automation.yml` | `@{{caller_ref}}` |
+| `.github/workflows/camara-validation.yml` | `@{{validation_ref}}` |
+
+```
+{{change_stat}}
+```
+{{#has_warnings}}
+
+### Warnings
+
+{{warnings}}
+{{/has_warnings}}
+
+### Questions and problems
+
+[Open an issue in the tooling repository](https://github.com/camaraproject/tooling/issues/new/choose) with `v1-rc2` in the title.
