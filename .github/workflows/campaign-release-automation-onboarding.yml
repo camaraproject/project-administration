@@ -39,20 +39,19 @@ on:
           - apply
         default: plan
       include:
-        description: 'Comma-separated list of repository names (e.g., "ReleaseTest, QualityOnDemand"). Empty = all eligible.'
-        required: false
+        description: 'Comma-separated list of repository names (e.g., "ReleaseTest, QualityOnDemand"). Required: repositories can use different refs.'
+        required: true
         type: string
-        default: ''
       caller_ref:
         description: 'Ref for the release automation caller workflow (branch or tag in camaraproject/tooling)'
         required: false
         type: string
-        default: 'v1-rc'
+        default: 'v1-rc2'
       validation_ref:
         description: 'Ref for the CAMARA Validation caller workflow (branch or tag in camaraproject/tooling)'
         required: false
         type: string
-        default: 'v1-rc'
+        default: 'v1-rc2'
 
 concurrency:
   group: campaign-release-automation-reconciliation-${{ github.ref }}
@@ -98,6 +97,14 @@ jobs:
             const org = process.env.ORG;
             const include = (process.env.INCLUDE || '').split(',').map(s => s.trim()).filter(Boolean);
 
+            // A list is mandatory: repositories use different tooling refs, and a
+            // run over all of them would set every caller to the same ref.
+            if (!include.length) {
+              core.setOutput('repos', '[]');
+              core.setFailed('No repositories given. Set "include" to a comma-separated list of repository names.');
+              return;
+            }
+
             // List all non-archived repositories in the organization
             // (PRs cannot be created against archived repos)
             let repos;
@@ -115,10 +122,8 @@ jobs:
             console.log(`Found ${repos.length} non-archived repositories in ${org}`);
 
             // Apply include filter
-            if (include.length) {
-              repos = repos.filter(r => include.includes(r));
-              console.log(`Include filter applied: ${include.join(', ')} → ${repos.length} repos`);
-            }
+            repos = repos.filter(r => include.includes(r));
+            console.log(`Include filter applied: ${include.join(', ')} → ${repos.length} repos`);
 
             const eligible = [];
             const counts = { noReleasePlan: 0, eligible: 0 };
