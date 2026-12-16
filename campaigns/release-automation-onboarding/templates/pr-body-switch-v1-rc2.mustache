@@ -4,16 +4,16 @@ This PR offers **{{name}}** to use `v1-rc2`, the next release candidate of CAMAR
 
 ### What is different
 
-- **Alpha and rc releases** are published when the Release PR is merged. There is no draft release and no `/publish-release` for them, so complete the CHANGELOG before you merge the Release PR.
+- **Alpha and rc releases** are published when the Release PR is merged. There is no draft release and no `/publish-release` for them.
 - **Public releases** keep the draft release and `/publish-release`.
 - **Maintenance releases** are supported, from `main` or from a `maintenance/rX` branch. They need `v1-rc2`.
 - **`/sync-issue`** on the Release Issue replies with a result and repeats failed steps after a publication.
 
-The [v1-rc2 preview](https://github.com/camaraproject/tooling/blob/main/documentation/v1-rc2-preview.md) describes all differences and how to go back.
+The [v1-rc2 preview](https://github.com/camaraproject/tooling/blob/main/documentation/v1-rc2-preview.md) describes all differences.
 
 ### Before you merge
 
-- You can merge at any time, also during a release. If a snapshot is active, that release still gets a draft release and needs `/publish-release`, see [If a snapshot is active](https://github.com/camaraproject/tooling/blob/main/documentation/v1-rc2-preview.md#if-a-snapshot-is-active).
+- Please merge only when no release is in progress. If a snapshot or a draft release is active, finish that release first.
 - Please don't add a change of `release-plan.yaml` to this PR. It needs its own PR.
 
 After the merge there is nothing else to do: the release automation runs once and updates the Release Issue.
