@@ -200,8 +200,17 @@ jobs:
           # caller doesn't yet exist on main, otherwise a caller update.
           if [ -f repo/.github/workflows/release-automation.yml ]; then
             echo "is_initial=false" >> $GITHUB_OUTPUT
-            echo "pr_title=[bulk] Update release-automation + validation callers" >> $GITHUB_OUTPUT
-            echo "pr_body_template=admin/campaigns/release-automation-onboarding/templates/pr-body-update.mustache" >> $GITHUB_OUTPUT
+            # A switch to v1-rc2 changes how releases are published, so it gets
+            # its own title and text.
+            CURRENT_REF=$(grep -oE 'release-automation-reusable\.yml@[^[:space:]]+' repo/.github/workflows/release-automation.yml | head -1 | cut -d@ -f2 || true)
+            echo "current_ref=$CURRENT_REF" >> $GITHUB_OUTPUT
+            if [ "$CALLER_REF" = "v1-rc2" ] && [ "$CURRENT_REF" != "v1-rc2" ]; then
+              echo "pr_title=[bulk] Switch release automation and validation to v1-rc2" >> $GITHUB_OUTPUT
+              echo "pr_body_template=admin/campaigns/release-automation-onboarding/templates/pr-body-switch-v1-rc2.mustache" >> $GITHUB_OUTPUT
+            else
+              echo "pr_title=[bulk] Update release-automation + validation callers" >> $GITHUB_OUTPUT
+              echo "pr_body_template=admin/campaigns/release-automation-onboarding/templates/pr-body-update.mustache" >> $GITHUB_OUTPUT
+            fi
             echo "Repo already onboarded — this is a caller-update run."
           else
             echo "is_initial=true" >> $GITHUB_OUTPUT
@@ -381,6 +390,7 @@ jobs:
         env:
           IS_INITIAL: ${{ steps.mode_state.outputs.is_initial }}
           CHANGE_STAT: ${{ steps.change_summary.outputs.stat }}
+          CURRENT_REF: ${{ steps.mode_state.outputs.current_ref }}
         run: |
           REPO_NAME=$(echo "${{ matrix.repo }}" | cut -d'/' -f2)
           README_WARNING="${{ steps.readme_check.outputs.warning }}"
@@ -432,6 +442,7 @@ jobs:
             --arg warnings "$WARNINGS" \
             --argjson is_initial "$IS_INITIAL" \
             --arg change_stat "$CHANGE_STAT" \
+            --arg current_ref "$CURRENT_REF" \
             '{
               repo: $repo,
               name: $name,
@@ -443,7 +454,8 @@ jobs:
               has_warnings: $has_warnings,
               warnings: $warnings,
               is_initial: $is_initial,
-              change_stat: $change_stat
+              change_stat: $change_stat,
+              current_ref: $current_ref
             }')
           echo "json<<EOF" >> $GITHUB_OUTPUT
           echo "$JSON" >> $GITHUB_OUTPUT
