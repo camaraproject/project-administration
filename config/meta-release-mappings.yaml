@@ -2,7 +2,7 @@
 # Meta-Release Mappings Configuration
 #
 # Maps complete release cycles (rX) to meta-releases.
-# Each release cycle belongs to exactly one meta-release.
+# Each release cycle belongs to at most one meta-release; independent release cycles are not listed.
 #
 # Format: meta_release -> repository -> release_cycle
 #
