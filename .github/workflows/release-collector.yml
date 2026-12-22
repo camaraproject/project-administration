@@ -691,11 +691,13 @@ jobs:
   # =========================================================================================
   deploy-staging:
     name: Deploy to Staging (GitHub Pages)
-    needs: generate-viewers
+    # Wait for the PR, so that staging never shows data that has no PR to merge
+    needs: [generate-viewers, publish-changes]
     if: |
       always() &&
       (github.event.inputs.execution_mode || 'pr') == 'pr' &&
-      needs.generate-viewers.result == 'success'
+      needs.generate-viewers.result == 'success' &&
+      needs.publish-changes.result == 'success'
     permissions:
       contents: read
       pages: write
@@ -844,6 +846,6 @@ jobs:
               echo "Viewers are deployed to:" >> $GITHUB_STEP_SUMMARY
               echo "- https://${{ github.repository_owner }}.github.io/project-administration/" >> $GITHUB_STEP_SUMMARY
             else
-              echo "**Note**: Staging deployment only occurs in PR mode. Viewers are available in artifacts only." >> $GITHUB_STEP_SUMMARY
+              echo "**Note**: Staging deployment only occurs in PR mode, after changes were published successfully. Viewers are available in artifacts only." >> $GITHUB_STEP_SUMMARY
             fi
           fi
