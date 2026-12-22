@@ -34,10 +34,10 @@ on:
         type: boolean
         default: true
       upload_metadata:
-        description: 'Upload release-metadata files to GitHub releases'
+        description: 'Upload release-metadata files to GitHub releases (checks all releases unless upload_releases is set)'
         required: false
         type: boolean
-        default: true
+        default: false
       upload_releases:
         description: 'Selective upload: comma-separated list (e.g., "QualityOnDemand/r1.2,DeviceLocation/r2.1"). Empty = all.'
         required: false
@@ -407,7 +407,7 @@ jobs:
     needs: validate-deployment
     if: |
       needs.validate-deployment.outputs.skip_deploy != 'true' &&
-      (github.event.inputs.upload_metadata || 'true') == 'true'
+      (github.event.inputs.upload_metadata || 'false') == 'true'
     runs-on: ubuntu-latest
     outputs:
       new_count: ${{ steps.analyze.outputs.new }}
