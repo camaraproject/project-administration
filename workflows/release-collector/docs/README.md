@@ -169,14 +169,14 @@ For testing or manual review:
 
 After merging a PR, run the **Release Collector - Production Deploy** workflow to:
 1. Deploy viewers to the public site (camaraproject.github.io)
-2. Upload release-metadata files to GitHub releases
+2. Upload release-metadata files to GitHub releases, if `upload_metadata` is selected
 
 ### Workflow Options
 
 | Option | Default | Description |
 |--------|---------|-------------|
 | `deploy_viewers` | `true` | Deploy HTML viewers to production site |
-| `upload_metadata` | `true` | Upload release-metadata files to GitHub releases |
+| `upload_metadata` | `false` | Upload release-metadata files to GitHub releases |
 | `upload_releases` | (empty) | Selective upload filter (e.g., "QualityOnDemand/r1.2"). Empty = all releases |
 | `ref` | (empty) | **Rollback only**: Git ref from main branch history to deploy |
 | `allow_branch` | `false` | **Emergency mode**: Allow deployment from any branch |

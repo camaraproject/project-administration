@@ -64,7 +64,7 @@ Then: **Squash and merge** to keep history clean
 
 ## After Merging - Deploy to Production
 
-After merging the PR, deploy viewers and upload release metadata to the public site:
+After merging the PR, deploy viewers to the public site and, if needed, upload release metadata to the GitHub releases:
 
 1. **Navigate to Actions**
    - Go to: github.com/camaraproject/project-administration
@@ -75,7 +75,7 @@ After merging the PR, deploy viewers and upload release metadata to the public s
    | Option | Default | Description |
    |--------|---------|-------------|
    | `deploy_viewers` | `true` | Deploy HTML viewers to production |
-   | `upload_metadata` | `true` | Upload release-metadata to GitHub releases |
+   | `upload_metadata` | `false` | Set `true` to upload release-metadata to GitHub releases |
    | `upload_releases` | (empty) | Filter: e.g., "QualityOnDemand/r1.2". Empty = all |
    | `ref` | (empty) | Used only for rollback: commit SHA from main history. Leave empty for normal deployment (latest from main branch) |
    | `allow_branch` | `false` | Emergency or test: set `true` to deploy from current branch instead of main |
@@ -84,8 +84,8 @@ After merging the PR, deploy viewers and upload release metadata to the public s
 3. **What Happens**
    - Viewers are published to: https://camaraproject.github.io/releases/
    - Meta-release viewer: https://camaraproject.github.io/releases/meta-release.html (`?meta-release=<Name>` selects one, `?selector=false` hides the selector); the old per-meta-release URLs redirect to it
-   - Release-metadata files (YAML/JSON) uploaded to each GitHub release as assets
-   - Upload report artifact generated showing NEW/UPDATE/CURRENT status for each release
+   - With `upload_metadata`: release-metadata files (YAML/JSON) uploaded to GitHub releases as assets
+   - With `upload_metadata`: upload report artifact generated showing NEW/UPDATE/CURRENT status for each release
 
    **Safety**: By default, the workflow validates that staging content matches main branch before deploying.
 

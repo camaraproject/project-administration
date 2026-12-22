@@ -632,7 +632,7 @@ jobs:
             - 📈 `reports/*.json` - Meta-release reports (one per meta-release in the mappings config, plus All)
             - 📦 `data/release-artifacts/` - Per-release metadata files (if generated)
 
-            **Note**: Viewers are deployed to staging for preview. After merging, trigger the **Release Collector - Production Deploy** workflow to publish viewers and upload metadata to GitHub releases.
+            **Note**: Viewers are deployed to staging for preview. After merging, trigger the **Release Collector - Production Deploy** workflow to publish viewers. Select `upload_metadata` there to also upload metadata to GitHub releases.
 
             ### File Changes
 

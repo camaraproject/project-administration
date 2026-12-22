@@ -131,9 +131,9 @@ In both cases, the mismatched repository is **skipped** from the current collect
 
 ### 17. What happens during production deploy?
 
-The **Release Collector - Production Deploy** workflow does two things:
+The **Release Collector - Production Deploy** workflow:
 1. Deploys HTML viewers to camaraproject.github.io
-2. Uploads release-metadata files (YAML/JSON) to each GitHub release as assets
+2. Uploads release-metadata files (YAML/JSON) to GitHub releases as assets, if `upload_metadata` is selected (off by default)
 
 ### 18. Upload shows FAILED - what went wrong?
 
@@ -146,7 +146,7 @@ Check the workflow logs and upload report artifact for the specific error messag
 
 ### 19. Can I re-upload release metadata?
 
-Yes. The upload uses `--clobber` mode, so running production deploy again will replace existing metadata files. The workflow shows **UPDATE** status for releases where files exist but content differs.
+Yes. The upload uses `--clobber` mode, so running production deploy again with `upload_metadata` selected will replace existing metadata files. The workflow shows **UPDATE** status for releases where files exist but content differs.
 
 ## Advanced
 
