@@ -4,7 +4,7 @@
 # Deploys the Release Collector viewers to production (camaraproject.github.io/releases/).
 #
 # Safety checks:
-# - Default mode: Compares staging vs main timestamps to prevent deploying stale content
+# - Default mode: Blocks if staging is newer than main while a Release Collector PR is open
 # - Rollback mode: Allows deploying specific ref from main branch history
 # - Emergency or test mode: Allows deploying from any branch (explicit override)
 #
@@ -71,6 +71,9 @@ jobs:
   validate-deployment:
     name: Validate Deployment
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read  # List open Release Collector PRs
     outputs:
       deploy_ref: ${{ steps.determine-ref.outputs.ref }}
       deploy_sha: ${{ steps.determine-ref.outputs.sha }}
@@ -78,6 +81,7 @@ jobs:
       main_timestamp: ${{ steps.timestamp-check.outputs.main_timestamp }}
       staging_timestamp: ${{ steps.timestamp-check.outputs.staging_timestamp }}
       skip_deploy: ${{ steps.timestamp-check.outputs.skip_deploy }}
+      staging_ahead: ${{ steps.timestamp-check.outputs.staging_ahead }}
 
     steps:
       - name: Checkout repository
@@ -135,6 +139,8 @@ jobs:
 
       - name: Timestamp safety check
         id: timestamp-check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           DEPLOY_MODE="${{ steps.determine-ref.outputs.mode }}"
 
@@ -175,7 +181,23 @@ jobs:
 
           # Compare timestamps (ISO format allows string comparison)
           if [[ "$STAGING_TIMESTAMP" > "$MAIN_TIMESTAMP" ]]; then
-            MSG="Staging has newer content ($STAGING_TIMESTAMP) than main ($MAIN_TIMESTAMP). Merge the pending PR first, or use 'ref' parameter to deploy specific commit."
+            # Only an open Release Collector PR means that data is still waiting for a merge.
+            # Staging can also be newer after a PR was closed unmerged or could not be created.
+            if ! PENDING_PRS=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --limit 200 \
+                --json url,headRefName,isCrossRepository \
+                --jq '[.[] | select((.isCrossRepository | not) and (.headRefName | startswith("meta-release-update-"))) | .url] | join(", ")'); then
+              echo "::error::Staging is newer than main and open Release Collector PRs could not be listed. Re-run the workflow."
+              exit 1
+            fi
+
+            if [[ -z "$PENDING_PRS" ]]; then
+              echo "::warning::Staging ($STAGING_TIMESTAMP) is newer than main ($MAIN_TIMESTAMP), but no Release Collector PR is open. Deploying main."
+              echo "staging_ahead=true" >> $GITHUB_OUTPUT
+              echo "skip_deploy=false" >> $GITHUB_OUTPUT
+              exit 0
+            fi
+
+            MSG="Staging has newer content ($STAGING_TIMESTAMP) than main ($MAIN_TIMESTAMP). Merge or close the pending PR first ($PENDING_PRS), or use 'ref' parameter to deploy specific commit."
             echo "skip_deploy=true" >> $GITHUB_OUTPUT
 
             if [[ "${{ github.event.inputs.dry_run }}" == "true" ]]; then
@@ -676,6 +698,7 @@ jobs:
           MAIN_TS="${{ needs.validate-deployment.outputs.main_timestamp }}"
           STAGING_TS="${{ needs.validate-deployment.outputs.staging_timestamp }}"
           SKIP_DEPLOY="${{ needs.validate-deployment.outputs.skip_deploy }}"
+          STAGING_AHEAD="${{ needs.validate-deployment.outputs.staging_ahead }}"
           VALIDATION_RESULT="${{ needs.validate-deployment.result }}"
           GENERATE_VIEWERS_RESULT="${{ needs.generate-viewers.result }}"
           DEPLOYED="${{ needs.deploy-production.outputs.deployed }}"
@@ -733,6 +756,8 @@ jobs:
               echo "- Staging: $STAGING_TS" >> $GITHUB_STEP_SUMMARY
               if [[ "$VALIDATION_FAILED" == "true" ]]; then
                 echo "- Status: ❌ Validation failed - staging has newer content than main" >> $GITHUB_STEP_SUMMARY
+              elif [[ "$STAGING_AHEAD" == "true" ]]; then
+                echo "- Status: ⚠️ Staging is newer than main, but no Release Collector PR is open - deploying main" >> $GITHUB_STEP_SUMMARY
               else
                 echo "- Status: ✓ Safe to deploy" >> $GITHUB_STEP_SUMMARY
               fi

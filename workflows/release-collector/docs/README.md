@@ -186,7 +186,7 @@ After merging a PR, run the **Release Collector - Production Deploy** workflow t
 
 | Mode | When | Safety Checks |
 |------|------|---------------|
-| **Default** | `ref` and `allow_branch` both empty | Compares staging vs main timestamps to prevent deploying stale content |
+| **Default** | `ref` and `allow_branch` both empty | Blocks if staging is newer than main while a Release Collector PR is open; if no such PR is open, warns and deploys main |
 | **Rollback** | `ref` specified (e.g., `abc123`) | Verifies ref is from main branch history |
 | **Emergency** | `allow_branch` = true | No safety checks - deploys from current branch |
 
