@@ -105,7 +105,7 @@ repositories:
   DeviceSwap:
     ruleset_class: api-repository
 
-  DeviceVisitLocation:
+  DeviceVisitedLocations:
     ruleset_class: api-repository
 
   EasyCLA:
