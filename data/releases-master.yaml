@@ -1,18 +1,18 @@
 metadata:
-  last_updated: '2026-12-10T05:51:53.186Z'
+  last_updated: '2026-12-31T09:49:12.328Z'
   workflow_version: 3.0.0
   schema_version: 3.2.0
   collector_run:
     analysis_scope: incremental
-    workflow_run_id: '48482618537'
-    workflow_run_number: 424
-    workflow_run_url: https://github.com/camaraproject/project-administration/actions/runs/48482618537
-    source_sha: 8d070ce8cc873b66a12740c510415de8876f3f0d
-    node_version: v24.22.3
-    npm_version: 11.19.1
+    workflow_run_id: '52942520334'
+    workflow_run_number: 447
+    workflow_run_url: https://github.com/camaraproject/project-administration/actions/runs/52942520334
+    source_sha: 7e276f97f078a11f3e33696bed84c3ae590ec243
+    node_version: v24.24.0
+    npm_version: 11.21.3
     dependencies:
       '@octokit/rest': 22.0.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
 releases:
   - repository: ApplicationEndpointDiscovery
     release_tag: r1.1
@@ -4936,8 +4936,8 @@ repositories:
     github_url: https://github.com/camaraproject/DeviceSwap
     latest_public_release: r4.3
     newest_pre_release: null
-  - repository: DeviceVisitLocation
-    github_url: https://github.com/camaraproject/DeviceVisitLocation
+  - repository: DeviceVisitedLocations
+    github_url: https://github.com/camaraproject/DeviceVisitedLocations
     latest_public_release: null
     newest_pre_release: null
   - repository: EdgeApplicationManagement
